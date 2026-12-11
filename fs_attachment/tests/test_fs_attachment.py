@@ -313,6 +313,34 @@ class TestFSAttachment(TestFSAttachmentCommon):
             store_fname, self.gc_file_model.search([]).mapped("store_fname")
         )
 
+    def test_gc_releases_lock_between_batches(self):
+        self.temp_backend.use_as_default_for_attachments = True
+        attachments = self.ir_attachment_model.create(
+            [{"name": f"test-{i}.txt", "raw": b"content %d" % i} for i in range(5)]
+        )
+        self.env.flush_all()
+        attachments.unlink()
+        self.env.flush_all()
+        self.assertEqual(len(os.listdir(self.temp_dir)), 5)
+        queued = []
+
+        def commit():
+            self.env.cr.execute("SELECT count(*) FROM fs_file_gc")
+            queued.append(self.env.cr.fetchone()[0])
+
+        with (
+            mock.patch.object(self.env.cr, "commit", side_effect=commit),
+            mock.patch.object(type(self.gc_file_model), "_GC_BATCH_SIZE", 2),
+        ):
+            self.gc_file_model._gc_files()
+        self.assertEqual(os.listdir(self.temp_dir), [])
+        # the lock is released (commit) after each batch of 2 files
+        self.assertGreaterEqual(queued[0], 5)
+        self.assertEqual(queued[-1], 0)
+        self.assertTrue(
+            all(a - b <= 2 for a, b in zip(queued, queued[1:], strict=False)), queued
+        )
+
     def test_attachment_fs_url(self):
         self.temp_backend.base_url = "https://acsone.eu/media"
         self.temp_backend.use_as_default_for_attachments = True

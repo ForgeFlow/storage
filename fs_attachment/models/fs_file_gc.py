@@ -14,6 +14,11 @@ class FsFileGC(models.Model):
     _name = "fs.file.gc"
     _description = "Filesystem storage file garbage collector"
 
+    # Number of queued files handled per transaction by _gc_files(). The
+    # locks it takes block every attachment write until the transaction ends,
+    # and removing a file from a remote storage takes a network round trip.
+    _GC_BATCH_SIZE = 20
+
     store_fname = fields.Char("Stored Filename")
     fs_storage_code = fields.Char("Storage Code")
 
@@ -101,26 +106,52 @@ class FsFileGC(models.Model):
         cr = self.env.cr
         cr.commit()  # pylint: disable=invalid-commit
 
-        # prevent all concurrent updates on ir_attachment and fs_file_gc
-        # while collecting, but only attempt to grab the lock for a little bit,
-        # otherwise it'd start blocking other transactions.
-        # (will be retried later anyway)
-        cr.execute("SET LOCAL lock_timeout TO '10s'")
-        cr.execute("LOCK fs_file_gc IN SHARE MODE")
-        cr.execute("LOCK ir_attachment IN SHARE MODE")
+        # Collect by batches, one transaction each, so that the lock below is
+        # released between batches and attachment writes wait for one batch
+        # at most, not for the whole queue.
+        done = False
+        while not done:
+            # prevent all concurrent updates on ir_attachment and fs_file_gc
+            # while collecting, but only attempt to grab the lock for a little
+            # bit, otherwise it'd start blocking other transactions.
+            # (will be retried later anyway)
+            # Lock ir_attachment first: a transaction writing an attachment
+            # marks files for gc through another cursor, and would wait for
+            # our lock on fs_file_gc while we wait for its own transaction.
+            cr.execute("SET LOCAL lock_timeout TO '10s'")
+            cr.execute("LOCK ir_attachment IN SHARE MODE")
+            cr.execute("LOCK fs_file_gc IN SHARE MODE")
 
-        self._gc_files_unsafe()
+            done = self._gc_files_unsafe(limit=self._GC_BATCH_SIZE)
 
-        # commit to release the lock
-        cr.commit()  # pylint: disable=invalid-commit
+            # commit to release the lock
+            cr.commit()  # pylint: disable=invalid-commit
 
-    def _gc_files_unsafe(self) -> None:
+    def _gc_files_unsafe(self, limit=None) -> bool:
+        """Remove the queued files that no attachment references.
+
+        Handle the ``limit`` oldest queued files (all of them if None) and
+        return True when the queue has no file left to handle.
+        """
         # get the list of fs.storage codes that must be autovacuumed
         codes = (
             self.env["fs.storage"].search([]).filtered("autovacuum_gc").mapped("code")  # pylint: disable=no-search-all
         )
         if not codes:
-            return
+            return True
+        self.env.cr.execute(
+            """
+            SELECT id
+            FROM fs_file_gc
+            WHERE fs_storage_code IN %s
+            ORDER BY id
+            LIMIT %s
+            """,
+            (tuple(codes), limit),
+        )
+        ids = tuple(row[0] for row in self.env.cr.fetchall())
+        if not ids:
+            return True
         # we process by batch of storage codes.
         self.env.cr.execute(
             """
@@ -131,7 +162,7 @@ class FsFileGC(models.Model):
             FROM
                 fs_file_gc
             WHERE
-                fs_storage_code IN %s
+                id IN %s
                 AND NOT EXISTS (
                     SELECT 1
                     FROM ir_attachment
@@ -140,7 +171,7 @@ class FsFileGC(models.Model):
             GROUP BY
                 fs_storage_code
             """,
-            (tuple(codes),),
+            (ids,),
         )
         for code, store_fnames in self.env.cr.fetchall():
             self.env["fs.storage"].get_by_code(code)
@@ -158,7 +189,8 @@ class FsFileGC(models.Model):
             DELETE FROM
                 fs_file_gc
             WHERE
-                fs_storage_code IN %s
+                id IN %s
             """,
-            (tuple(codes),),
+            (ids,),
         )
+        return limit is None or len(ids) < limit

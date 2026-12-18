@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
 
-    <t t-name="fs_folder.FsFolderItem" t-inherit-mode="primary">
+    <t t-name="fs_folder.FsFolderItem">
         <tr class="o_data_row">
-            <t t-foreach="props.fieldDef" t-as="field" t-key="field.name">
+            <t t-foreach="this.props.fieldDef" t-as="field" t-key="field.name">
                 <td
-                    t-if="props.showField(field.name)"
+                    t-if="this.props.showField(field.name)"
                     class="o_data_cell o_fs_folder_item_field o_fs_folder_item_name"
-                    t-on-click="onClick"
+                    t-on-click="this.onClick"
                 >
-                    <t t-out="field.value(props.record)" t-if="!!field.value" />
-                    <span t-esc="props.record[field.name]" t-else="" />
+                    <t t-out="field.value(this.props.record)" t-if="!!field.value" />
+                    <span t-out="this.props.record[field.name]" t-else="" />
                 </td>
             </t>
             <td class="o_data_cell o_fs_folder_item_button">
@@ -18,37 +18,38 @@
                     class="btn btn-link py-0 px-1 o_fs_folder_field_file_button_download"
                     name="action_download"
                     title="Download"
-                    t-if="props.record.type === 'file'"
-                    t-on-click="() => this.env.onClickDownload(this.props.record)"
+                    t-if="this.props.record.type === 'file'"
+                    t-on-click="() => this.props.onClickDownload(this.props.record)"
                 >
-                    <i class="fa fa-download" />
+                    <i class="oi" data-icon="download" />
                 </button>
 
                 <button
                     class="btn btn-link py-0 px-1 o_fs_folder_field_file_button_preview"
                     name="action_preview"
                     title="Preview"
-                    t-if="props.record.type === 'file'"
-                    t-on-click="() => this.env.onClickPreview(this.props.record)"
+                    t-if="this.props.record.type === 'file'"
+                    t-on-click="() => this.props.onClickPreview(this.props.record)"
                 >
-                    <i class="fa fa-eye" />
+                    <i class="oi" data-icon="visibility" />
                 </button>
                 <Dropdown>
                     <button class="btn btn-link py-0 px-1" title="More Actions">
-                        <i class="fa fa-list" />
+                        <i class="oi" data-icon="format_list_bulleted" />
                     </button>
                     <t t-set-slot="content">
-                        <t t-foreach="items" t-as="item" t-key="item_index">
+                        <t t-foreach="this.items()" t-as="item" t-key="item_index">
                             <DropdownItem
                                 class="item.class_name"
                                 onSelected="() => item.callback(this.props.record)"
                                 t-on-pointerdown.prevent="() => {}"
                             >
                                 <i
-                                    t-attf-class="p-1 fa {{item.icon}}"
+                                    class="oi p-1"
+                                    t-att-data-icon="item.icon"
                                     t-if="item.icon"
                                 />
-                                <t t-esc="item.name" />
+                                <t t-out="item.name" />
                             </DropdownItem>
                         </t>
                     </t>

@@ -3,9 +3,8 @@
 
 {
     "name": "Fs Folder",
-    "summary": """A module to link to Odoo records and manage from record forms forlders
-            from external file systems """,
-    "version": "19.0.1.0.0",
+    "summary": "Link folders of external file systems to Odoo records",
+    "version": "20.0.1.0.0",
     "license": "LGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/storage",

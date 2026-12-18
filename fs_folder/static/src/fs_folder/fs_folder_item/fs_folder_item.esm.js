@@ -1,43 +1,37 @@
-import {Component} from "@odoo/owl";
+import {Component, t, useProps} from "@odoo/owl";
 import {Dropdown} from "@web/core/dropdown/dropdown";
 import {DropdownItem} from "@web/core/dropdown/dropdown_item";
-import {useService} from "@web/core/utils/hooks";
 
 export class FsFolderItem extends Component {
-    setup() {
-        super.setup();
-        this.orm = useService("orm");
-    }
-    get items() {
+    static template = "fs_folder.FsFolderItem";
+    static components = {
+        Dropdown,
+        DropdownItem,
+    };
+    props = useProps({
+        record: t.object(),
+        fieldDef: t.array(),
+        moreActionDef: t.array(),
+        showField: t.function(),
+        onClickDirectory: t.function(),
+        onClickPreview: t.function(),
+        onClickDownload: t.function(),
+    });
+
+    items() {
         return this.props.moreActionDef
             .filter(
                 (item) =>
                     (item.directory && this.props.record.type === "directory") ||
                     (item.file && this.props.record.type === "file")
             )
-            .sort((a, b) => {
-                if (a.sequence === b.sequence) {
-                    return 0;
-                }
-                return a.sequence < b.sequence ? -1 : 1;
-            });
+            .sort((a, b) => a.sequence - b.sequence || a.name.localeCompare(b.name));
     }
     onClick() {
         if (this.props.record.type === "directory") {
-            this.env.onClickDirectory(this.props.record);
+            this.props.onClickDirectory(this.props.record);
         } else {
-            this.env.onClickPreview(this.props.record);
+            this.props.onClickPreview(this.props.record);
         }
     }
 }
-FsFolderItem.template = "fs_folder.FsFolderItem";
-FsFolderItem.props = {
-    record: Object,
-    fieldDef: Object,
-    moreActionDef: Object,
-    showField: Function,
-};
-FsFolderItem.components = {
-    Dropdown,
-    DropdownItem,
-};

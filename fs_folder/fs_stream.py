@@ -7,7 +7,8 @@ import mimetypes
 import fsspec
 
 from odoo import fields
-from odoo.http import STATIC_CACHE_LONG, Response, Stream, request
+from odoo.http import Response, request
+from odoo.http.stream import STATIC_CACHE_LONG, Stream
 
 try:
     from werkzeug.utils import send_file as _send_file
@@ -18,6 +19,15 @@ except ImportError:
 class FsStream(Stream):
     fs: fsspec.AbstractFileSystem = None
     path: str = None
+
+    def __init__(self, **kwargs):
+        # Stream only accepts the data, path and url types: this stream has
+        # its own type and reads its content from the filesystem.
+        if kwargs.get("type") != "/fs_folder_content":
+            super().__init__(**kwargs)
+            return
+        self.from_path = None
+        self.__dict__.update(kwargs)
 
     @classmethod
     def from_fs_path(cls, fs: fsspec.AbstractFileSystem, path: str) -> FsStream:

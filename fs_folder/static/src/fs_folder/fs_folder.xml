@@ -1,114 +1,116 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
 
-    <t t-name="fs_folder.FsFolder" t-inherit-mode="primary">
+    <t t-name="fs_folder.FsFolder">
         <button
-            t-if="!props.record.data[props.name]"
+            t-if="!this.props.record.data[this.props.name]"
             class="btn btn-primary oe_highlight"
-            t-on-click="onClickInitialize"
+            t-on-click="this.onClickInitialize"
         >
-            <i class="fa fa-plus" /> Create Folder
+            <i class="oi" data-icon="add" /> Create Folder
         </button>
-        <div t-if="props.record.data[props.name]" class="o_list_renderer">
+        <div t-if="this.props.record.data[this.props.name]" class="o_list_renderer">
             <div class="d-flex o_fs_folder_field_header">
                 <button
                     class="m-1 btn btn-info o_fs_folder_field_file_button_refresh"
                     name="action_refresh"
                     title="Refresh"
-                    t-on-click="setData"
+                    t-on-click="() => this.setData()"
                 >
-                    <i class="fa fa-refresh" />
+                    <i class="oi" data-icon="refresh" />
                 </button>
                 <button
                     class="m-1 btn btn-info o_fs_folder_field_file_button_add_folder"
                     name="action_add_folder"
                     title="Add folder"
-                    t-on-click="onClickAddChildFolder"
+                    t-on-click="this.onClickAddChildFolder"
                 >
-                    <i class="fa fa-folder" />
+                    <i class="oi oi-filled" data-icon="folder" />
                 </button>
 
                 <FileUploader
-                    onUploaded.bind="onAddFile"
+                    onUploaded.bind="this.onAddFile"
                     multiUpload="true"
-                    onUploadComplete.bind="setData"
+                    onUploadComplete="() => this.setData()"
                 >
                     <t t-set-slot="toggler">
                         <button
                             class="m-1 btn btn-info o_fs_folder_field_file_button_add_file"
                             title="Add File"
                         >
-                            <i class="fa fa-file" />
+                            <i class="oi oi-filled" data-icon="description" />
                         </button>
                     </t>
                 </FileUploader>
                 <button
-                    t-if="state.copy"
+                    t-if="this.state.copy"
                     class="m-1 btn btn-link o_fs_folder_field_file_button_paste"
                     name="action_paste"
                     title="Paste"
-                    t-on-click="onPaste"
+                    t-on-click="this.onPaste"
                 >
-                    <i class="fa fa-clipboard" />
+                    <i class="oi" data-icon="assignment" />
                 </button>
                 <div class="ms-auto">
                     <button
                         class="m-1 btn btn-warning ms-auto"
                         title="Unlink folder"
                         name="action_unlink_folder"
-                        t-on-click="onClickUnlinkFolder"
+                        t-on-click="this.onClickUnlinkFolder"
                     >
-                        <i class="fa fa-chain-broken" />
+                        <i class="oi" data-icon="link_off" />
                     </button>
                     <button
                         class="m-1 btn btn-danger ms-auto"
                         title="Delete folder"
                         name="action_delete_folder"
-                        t-on-click="onClickDeleteFolder"
+                        t-on-click="this.onClickDeleteFolder"
                     >
-                        <i class="fa fa-trash-o" />
+                        <i class="oi" data-icon="delete" />
                     </button>
                 </div>
             </div>
             <div>
                 <span
-                    t-att-class="state.path.length === 0 ? 'o_last_breadcrumb' : 'btn btn-link'"
+                    t-att-class="this.state.path.length === 0 ? 'o_last_breadcrumb' : 'btn btn-link'"
                     t-on-click="() => this.returnParent(-1)"
                 >Root</span>
-                <t t-foreach="state.path" t-as="path" t-key="path_index">
+                <t t-foreach="this.state.path" t-as="path" t-key="path_index">
                     <span>/</span>
                     <span
-                        t-if="path_index !== state.path.length - 1"
+                        t-if="path_index !== this.state.path.length - 1"
                         class="btn btn-link"
-                        t-esc="path"
+                        t-out="path"
                         t-on-click="() => this.returnParent(path_index)"
                     />
                     <span
-                        t-if="path_index === state.path.length - 1"
+                        t-if="path_index === this.state.path.length - 1"
                         class="o_last_breadcrumb"
-                        t-esc="path"
+                        t-out="path"
                     />
                 </t>
             </div>
             <table
                 class="o_list_table table table-sm table-hover mb-0"
-                t-ref="dropzone"
+                t-ref="this.dropzone"
             >
                 <thead>
                     <tr>
-                        <t t-foreach="fieldDef" t-as="field" t-key="field.name">
+                        <t t-foreach="this.fieldDef()" t-as="field" t-key="field.name">
                             <th
                                 t-on-click="() => this.onSort(field)"
-                                t-if="showField(field.name)"
+                                t-if="this.showField(field.name)"
                             >
-                                <span t-esc="field.string" />
+                                <span t-out="field.string" />
                                 <i
-                                    t-if="state.sort.length and state.sort[0].field.name === field.name and state.sort[0].order === 'desc'"
-                                    class="fa fa-caret-down"
+                                    t-if="this.state.sort.length and this.state.sort[0].field.name === field.name and this.state.sort[0].order === 'desc'"
+                                    class="oi"
+                                    data-icon="arrow_drop_down"
                                 />
                                 <i
-                                    t-if="state.sort.length and state.sort[0].field.name === field.name and state.sort[0].order === 'asc'"
-                                    class="fa fa-caret-up"
+                                    t-if="this.state.sort.length and this.state.sort[0].field.name === field.name and this.state.sort[0].order === 'asc'"
+                                    class="oi"
+                                    data-icon="arrow_drop_up"
                                 />
                             </th>
                         </t>
@@ -118,11 +120,11 @@
                         <th class="o_data_cell">
                             <Dropdown>
                                 <button class="btn p-0" title="More Actions">
-                                    <i class="oi oi-fw oi-settings-adjust" />
+                                    <i class="oi oi-fw" data-icon="tune" />
                                 </button>
                                 <t t-set-slot="content">
                                     <t
-                                        t-foreach="fieldDef"
+                                        t-foreach="this.fieldDef()"
                                         t-as="field"
                                         t-key="field.name"
                                     >
@@ -133,10 +135,10 @@
                                             <input
                                                 class="form-check-input"
                                                 type="checkbox"
-                                                t-att-checked="showField(field.name)"
+                                                t-att-checked="this.showField(field.name)"
                                                 t-on-change.prevent="() => this.showField(field.name)"
                                             />
-                                            <span t-esc="field.string" />
+                                            <span t-out="field.string" />
                                         </DropdownItem>
                                     </t>
                                 </t>
@@ -145,12 +147,15 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <t t-foreach="state.data" t-as="record" t-key="record.name">
+                    <t t-foreach="this.state.data" t-as="record" t-key="record.name">
                         <FsFolderItem
                             record="record"
-                            fieldDef="fieldDef"
-                            moreActionDef="moreActionDef"
+                            fieldDef="this.fieldDef()"
+                            moreActionDef="this.moreActionDef()"
                             showField="this.showField.bind(this)"
+                            onClickDirectory="(record) => this.onClickDirectory(record)"
+                            onClickPreview="(record) => this.onClickPreview(record)"
+                            onClickDownload="(record) => this.onClickDownload(record)"
                         />
                     </t>
                 </tbody>

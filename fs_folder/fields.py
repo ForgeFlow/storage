@@ -11,7 +11,6 @@ import fsspec
 from odoo import api, fields, models
 from odoo.modules.registry import Registry
 from odoo.tools.misc import SENTINEL, Sentinel
-from odoo.tools.sql import pg_varchar
 
 from odoo.addons.fs_storage.rooted_dir_file_system import RootedDirFileSystem
 
@@ -146,7 +145,7 @@ class FsFolderValue(FsContentValue):
 
 
 class AbstractFsContentField(fields.Field):
-    _column_type = ("varchar", pg_varchar())
+    _column_type = ("varchar", "varchar")
     _value_type: FsContentValue | None = None
     create_method: typing.Callable | str | None = None
     create_post_process: typing.Callable | str | None = None
@@ -223,7 +222,9 @@ class AbstractFsContentField(fields.Field):
         others = records.sudo() if self.compute_sudo else records
         vals = []
         for record, other in zip(records, others, strict=False):
-            other, field = self.traverse_related(other)
+            for name in self.related.split(".")[:-1]:
+                other = other[name]
+            field = other._fields[self.related.split(".")[-1]]
             vals.append(field.create_value(other))
             record[self.name] = other[field.name]
         return vals
@@ -363,8 +364,8 @@ class FsFolder(AbstractFsContentField):
                     try:
                         # remove created resource in case of rollback
                         fs.rm(path, recursive=True)
-                    except Exception as e:
-                        _logger.exception(f"Error cleaning up folder {path}: {e}")
+                    except Exception:
+                        _logger.exception("Error cleaning up folder %s", path)
 
             test_mode = getattr(threading.current_thread(), "testing", False)
             if not test_mode:
@@ -421,7 +422,7 @@ class FsFolder(AbstractFsContentField):
             if not callable(fct):
                 fct = getattr(records, fct)
             return fct(self, fs)
-        return dict.fromkeys(records.ids, [""])
+        return {record_id: [""] for record_id in records.ids}
 
     def get_create_properties(self, records, backend):
         """Return the properties to use to created the folder into the CMIS
@@ -450,4 +451,4 @@ class FsFolder(AbstractFsContentField):
             if not callable(fct):
                 fct = getattr(records, fct)
             return fct(self, fs)
-        return dict.fromkeys(records.ids, {})
+        return {record_id: {} for record_id in records.ids}

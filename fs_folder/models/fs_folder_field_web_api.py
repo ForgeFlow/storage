@@ -268,7 +268,7 @@ class FsFolderFieldWebApi(models.AbstractModel):
         :return: the preview url
         """
         self._check_field_access(res_id, res_model, field_name, "read")
-        base_url = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
+        base_url = self.env["ir.config_parameter"].sudo().get_str("web.base.url")
         query_params = urllib.parse.urlencode({"path": path})
         return (
             f"{base_url}/fs_folder/get_file/{res_model}/{res_id}/{field_name}?"
@@ -295,7 +295,7 @@ class FsFolderFieldWebApi(models.AbstractModel):
     def _get_http_stream_response(
         self, res_id, res_model, field_name, path, download=False, **kwargs
     ) -> Response:
-        """ """
+        """Return the HTTP response streaming the file at the given path."""
         self._check_field_access(res_id, res_model, field_name, "read")
         try:
             fs = self._get_fs(res_id, res_model, field_name)

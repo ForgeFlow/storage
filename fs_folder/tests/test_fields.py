@@ -118,9 +118,9 @@ class TestFields(FsFolderTestCase):
     def test_fs_folder_name_sanitiez(self):
         record = self.fs_test_model.create({"name": "folder/name"})
         with mock.patch.object(record.__class__, "_get_parent") as mocked_get_parent:
-            mocked_get_parent.return_value = dict.fromkeys(
-                record.ids, ["*parent*", "ti/ti"]
-            )
+            mocked_get_parent.return_value = {
+                record_id: ["*parent*", "ti/ti"] for record_id in record.ids
+            }
             record.fs_folder1.initialize()
             self.assertEqual(record.fs_folder1.ref, "_parent_/ti_ti/custom_name")
         record.fs_folder.initialize()

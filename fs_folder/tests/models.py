@@ -17,10 +17,10 @@ class FsTestModel(models.Model):
         return dict.fromkeys(self.ids, "custom_name")
 
     def _get_parent(self, field, fs):
-        return dict.fromkeys(self.ids, ["custom_parent"])
+        return {record_id: ["custom_parent"] for record_id in self.ids}
 
     def _get_properties(self, field, fs):
-        return dict.fromkeys(self.ids, {"key": "value"})
+        return {record_id: {"key": "value"} for record_id in self.ids}
 
     def _fs_create(self, field, fs):
         self.fs_folder2 = "tmpfs://_create_method"
@@ -38,7 +38,7 @@ class FsTestModel(models.Model):
 
 class FsTestModelInherits(models.Model):
     _name = "fstest.model.inherits"
-    _inherits = {"fstest.model": "fs_test_model_id"}
+    _inherits = {"fstest.model": "fs_test_model_id"}  # noqa: RUF012
     _description = "fstest.model.inherits Fake Model"
 
     fs_test_model_id = fields.Many2one(

@@ -21,13 +21,13 @@ Fs Folder
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fstorage-lightgray.png?logo=github
-    :target: https://github.com/OCA/storage/tree/19.0/fs_folder
+    :target: https://github.com/OCA/storage/tree/20.0/fs_folder
     :alt: OCA/storage
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/storage-19-0/storage-19-0-fs_folder
+    :target: https://translation.odoo-community.org/projects/storage-20-0/storage-20-0-fs_folder
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/storage&target_branch=19.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/storage&target_branch=20.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -71,10 +71,10 @@ define a specific backend for each model or field.
 
 In the following documentation, we will see:
 
-- how to declare a field of this type in a model
-- how the security is managed
-- how you can interact with the filesystem
-- how you can customize the field behavior
+-  how to declare a field of this type in a model
+-  how the security is managed
+-  how you can interact with the filesystem
+-  how you can customize the field behavior
 
 Field declaration
 -----------------
@@ -120,8 +120,8 @@ does not exist yet.
 
 The creation of the folder in the filesystem requires 2 informations:
 
-- The path where the folder will be created
-- The name of the folder
+-  The path where the folder will be created
+-  The name of the folder
 
 By default, the path is the root folder of the filesystem. In some cases
 you may want to create the folder in a specific subfolder of the
@@ -212,11 +212,11 @@ field. This method must return a list of ``FsFolderValue``.
 Last but not least, 2 additional method hooks are available to customize
 the behavior of the field:
 
-- create_additional_kwargs_get: This method will be called to get
-  additional keyword arguments to pass to the ``fs.mkdir`` method when
-  creating the folder.
-- create_post_process: This method will be called after the folder
-  creation to do some additional processing.
+-  create_additional_kwargs_get: This method will be called to get
+   additional keyword arguments to pass to the ``fs.mkdir`` method when
+   creating the folder.
+-  create_post_process: This method will be called after the folder
+   creation to do some additional processing.
 
 Security
 --------
@@ -297,13 +297,13 @@ Other customizations
 
 In addition you can:
 
-- override the adapter that will be used to convert the field value to a
-  stored value and vice versa. The adapter is a model that must extend
-  the 'fs.folder.field.value.adapter' abstract model.
-- extend/override the api model used by the widget to interact with the
-  filesystem. The api model must extend the 'fs.folder.field.web.api'
-  abstract model.
-- extend/override the widget itself
+-  override the adapter that will be used to convert the field value to
+   a stored value and vice versa. The adapter is a model that must
+   extend the 'fs.folder.field.value.adapter' abstract model.
+-  extend/override the api model used by the widget to interact with the
+   filesystem. The api model must extend the 'fs.folder.field.web.api'
+   abstract model.
+-  extend/override the widget itself
 
 Bug Tracker
 ===========
@@ -311,7 +311,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/storage/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/storage/issues/new?body=module:%20fs_folder%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/storage/issues/new?body=module:%20fs_folder%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -326,16 +326,16 @@ Authors
 Contributors
 ------------
 
-- Laurent Mignon laurent.mignon@acsone.eu
-- Enric Tobella Alomar enric.tobella@dixmit.com
+-  Laurent Mignon laurent.mignon@acsone.eu
+-  Enric Tobella Alomar enric.tobella@dixmit.com
 
 Other credits
 -------------
 
 The development of this module has been financially supported by:
 
-- ACSONE SA/NV
-- BRUGEL (Brussels Regional Public Service for Energy)
+-  ACSONE SA/NV
+-  BRUGEL (Brussels Regional Public Service for Energy)
 
 Maintainers
 -----------
@@ -358,6 +358,6 @@ Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
 
 |maintainer-lmignon| 
 
-This module is part of the `OCA/storage <https://github.com/OCA/storage/tree/19.0/fs_folder>`_ project on GitHub.
+This module is part of the `OCA/storage <https://github.com/OCA/storage/tree/20.0/fs_folder>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

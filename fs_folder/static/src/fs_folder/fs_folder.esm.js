@@ -1,4 +1,4 @@
-import {Component, markup, useEffect, useRef, useState, useSubEnv} from "@odoo/owl";
+import {Component, markup, proxy, signal, useOnChange, useProps} from "@odoo/owl";
 import {useBus, useService} from "@web/core/utils/hooks";
 import {ConfirmationDialog} from "@web/core/confirmation_dialog/confirmation_dialog";
 import {Dropdown} from "@web/core/dropdown/dropdown";
@@ -16,36 +16,39 @@ import {usePreviewIframeViewer} from "../preview_iframe/preview_iframe_hook.esm"
 const {DateTime} = luxon;
 
 export class FsFolder extends Component {
+    static serviceName = "fs.folder";
+    static template = "fs_folder.FsFolder";
+    static components = {
+        Dropdown,
+        DropdownItem,
+        FileUploader,
+        FsFolderItem,
+    };
+    props = useProps(standardFieldProps);
+    dropzone = signal.ref();
+
     setup() {
         super.setup();
         this.service = useService(this.constructor.serviceName);
-        this.dropzone = useRef("dropzone");
         this.dialog = useService("dialog");
         this.fileViewer = usePreviewIframeViewer();
-        this.state = useState({path: [], data: [], copy: false, sort: [], hide: []});
+        this.state = proxy({path: [], data: [], copy: false, sort: [], hide: []});
         this.notificationService = useService("fs_folder_notification");
-        useBus(this.notificationService.bus, "folder_modified", this.onFolderModified);
-        useEffect(
+        useBus(
+            this.notificationService.bus,
+            "folder_modified",
+            this.onFolderModified.bind(this)
+        );
+        useOnChange(
+            () => [this.props.record.resId],
             () => {
                 // Initialize the fields as we are changing the record
                 this.state.path = [];
                 this.state.copy = false;
                 this.setData();
-            },
-            () => [this.props.record.resId]
+            }
         );
         useDropzone(this.dropzone, this.onDropFile.bind(this), "");
-        useSubEnv({
-            onClickDirectory: (record) => {
-                this.onClickDirectory(record);
-            },
-            onClickPreview: (record) => {
-                this.onClickPreview(record);
-            },
-            onClickDownload: (record) => {
-                this.onClickDownload(record);
-            },
-        });
     }
     onFolderModified(event) {
         const {resId, resModel, fieldName} = event.detail;
@@ -260,7 +263,7 @@ export class FsFolder extends Component {
             },
         });
     }
-    get moreActionDef() {
+    moreActionDef() {
         /**
          * This should return an array of objects with the following properties:
          * - sequence: The sequence of the action
@@ -275,7 +278,7 @@ export class FsFolder extends Component {
             {
                 sequence: 10,
                 name: _t("Rename"),
-                icon: "fa-pencil",
+                icon: "edit",
                 callback: (record) => {
                     this.dialog.add(SimpleDialog, {
                         title: _t("Rename"),
@@ -301,7 +304,7 @@ export class FsFolder extends Component {
             {
                 sequence: 30,
                 name: _t("Copy"),
-                icon: "fa-copy",
+                icon: "content_copy",
                 callback: (record) => this.onCopy(record),
                 directory: true,
                 file: true,
@@ -309,7 +312,7 @@ export class FsFolder extends Component {
             {
                 sequence: 50,
                 name: _t("Cut"),
-                icon: "fa-scissors",
+                icon: "content_cut",
                 callback: (record) => this.onCopy(record, true),
                 directory: true,
                 file: true,
@@ -317,17 +320,17 @@ export class FsFolder extends Component {
             {
                 sequence: 99,
                 name: _t("Delete"),
-                icon: "fa-trash",
+                icon: "delete",
                 callback: (record) => this.onClickDelete(record),
                 directory: true,
                 file: true,
             },
         ];
     }
-    get fieldDef() {
-        return this.fieldDefinition.sort((a, b) => a.sequence - b.sequence);
+    fieldDef() {
+        return this.fieldDefinition().sort((a, b) => a.sequence - b.sequence);
     }
-    get fieldDefinition() {
+    fieldDefinition() {
         /**
          * This should return an array of objects with the following properties:
          *
@@ -342,9 +345,9 @@ export class FsFolder extends Component {
                 type: "char",
                 name: "name",
                 value: (record) => {
-                    return markup(
-                        `<span><i class="p-1 fa ${this.getIcon(record)}"></i>${record.name}</span>`
-                    );
+                    return markup`<span><i class="p-1 oi" data-icon="${this.getIcon(
+                        record
+                    )}"></i>${record.name}</span>`;
                 },
             },
             {
@@ -409,69 +412,69 @@ export class FsFolder extends Component {
     }
     getIcon(record) {
         if (record.type === "directory") {
-            return "fa-folder";
+            return "folder";
         }
         const filename = record.name;
         const extensionStartPosition = filename.lastIndexOf(".");
         if (extensionStartPosition === -1) {
-            return "fa-file-o";
+            return "description";
         }
         const extension = filename.slice(extensionStartPosition + 1);
         switch (extension.toLowerCase()) {
             case "aac":
             case "ogg":
             case "mp3":
-                return "fa-file-audio-o";
+                return "audio_file";
             case "avi":
             case "flv":
             case "mkv":
             case "mp4":
-                return "fa-file-video-o";
+                return "video_file";
             case "css":
             case "html":
             case "js":
-                return "fa-file-code-o";
+                return "code";
             case "csv":
-                return "fa-file-csv-o";
+                return "csv";
             case "doc":
             case "docx":
-                return "fa-file-word-o";
+                return "description";
             case "gif":
             case "jpeg":
             case "jpg":
             case "png":
-                return "fa-file-image-o";
+                return "image";
             case "gz":
             case "zip":
             case "archive":
-                return "fa-file-archive-o";
+                return "folder_zip";
             case "pdf":
-                return "fa-file-pdf-o";
+                return "picture_as_pdf";
             case "ppt":
             case "pptx":
-                return "fa-file-powerpoint-o";
+                return "slideshow";
             case "txt":
             case "text":
-                return "fa-file-alt-o";
+                return "article";
             case "xls":
             case "xlsx":
-                return "fa-file-excel-o";
+                return "table_chart";
             case "audio":
-                return "fa-file-audio-o";
+                return "audio_file";
             case "code":
-                return "fa-file-code-o";
+                return "code";
             case "image":
-                return "fa-file-image-o";
+                return "image";
             case "excel":
-                return "fa-file-excel-o";
+                return "table_chart";
             case "powerpoint":
-                return "fa-file-powerpoint-o";
+                return "slideshow";
             case "video":
-                return "fa-file-video-o";
+                return "video_file";
             case "word":
-                return "fa-file-word-o";
+                return "description";
             default:
-                return "fa-file-o";
+                return "description";
         }
     }
     showField(fieldName) {
@@ -488,17 +491,6 @@ export class FsFolder extends Component {
         }
     }
 }
-FsFolder.serviceName = "fs.folder";
-FsFolder.components = {
-    Dropdown,
-    DropdownItem,
-    FileUploader,
-    FsFolderItem,
-};
-FsFolder.template = "fs_folder.FsFolder";
-FsFolder.props = {
-    ...standardFieldProps,
-};
 export const FsFolderField = {
     component: FsFolder,
 };

@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 import re
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
@@ -63,7 +63,7 @@ class FsStorage(models.Model):
         return env_fields
 
     @api.model
-    @tools.ormcache()
+    @api.ormcache()
     def get_storage_code_for_fs_content_fallback(self) -> str | None:
         # pylint: disable=no-search-all
         storages = (

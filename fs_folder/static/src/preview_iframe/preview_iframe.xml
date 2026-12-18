@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
   <t t-name="fs_folder.PreviewIframe">
-        <div t-if="props.url" class="preview-iframe">
+        <div t-if="this.props.url" class="preview-iframe">
             <button
                 class="close-preview-button font-bold"
-                t-on-click.stop.prevent="onCloseClick"
+                t-on-click.stop.prevent="this.onCloseClick"
             >X</button>
             <div class="iframe-container">
-                <iframe t-att-src="props.url" frameborder="0" class="iframe-content" />
+                <iframe
+                    t-att-src="this.props.url"
+                    frameborder="0"
+                    class="iframe-content"
+                />
             </div>
         </div>
     </t>

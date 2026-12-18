@@ -144,8 +144,6 @@ class FsFolderValue(FsContentValue):
     This class is used to represent the value of a fs_folder field.
     """
 
-    pass
-
 
 class AbstractFsContentField(fields.Field):
     _column_type = ("varchar", pg_varchar())
@@ -189,7 +187,7 @@ class AbstractFsContentField(fields.Field):
                 "protocol": value.protocol,
             }
         raise ValueError(
-            f"Invalid value for {self.name}: {repr(value)}\n"
+            f"Invalid value for {self.name}: {value!r}\n"
             f"Should be a {self._value_type.__name__} object"
         )
 

@@ -3,13 +3,13 @@
 
     <t t-name="fs_folder.FsFolder" t-inherit-mode="primary">
         <button
+            t-if="!props.record.data[props.name]"
             class="btn btn-primary oe_highlight"
             t-on-click="onClickInitialize"
-            t-if="!props.record.data[props.name]"
         >
             <i class="fa fa-plus" /> Create Folder
         </button>
-        <div class="o_list_renderer" t-if="props.record.data[props.name]">
+        <div t-if="props.record.data[props.name]" class="o_list_renderer">
             <div class="d-flex o_fs_folder_field_header">
                 <button
                     class="m-1 btn btn-info o_fs_folder_field_file_button_refresh"
@@ -43,11 +43,11 @@
                     </t>
                 </FileUploader>
                 <button
+                    t-if="state.copy"
                     class="m-1 btn btn-link o_fs_folder_field_file_button_paste"
                     name="action_paste"
                     title="Paste"
                     t-on-click="onPaste"
-                    t-if="state.copy"
                 >
                     <i class="fa fa-clipboard" />
                 </button>
@@ -79,14 +79,14 @@
                     <span>/</span>
                     <span
                         t-if="path_index !== state.path.length - 1"
-                        t-esc="path"
                         class="btn btn-link"
+                        t-esc="path"
                         t-on-click="() => this.returnParent(path_index)"
                     />
                     <span
                         t-if="path_index === state.path.length - 1"
-                        t-esc="path"
                         class="o_last_breadcrumb"
+                        t-esc="path"
                     />
                 </t>
             </div>
@@ -103,12 +103,12 @@
                             >
                                 <span t-esc="field.string" />
                                 <i
-                                    class="fa fa-caret-down"
                                     t-if="state.sort.length and state.sort[0].field.name === field.name and state.sort[0].order === 'desc'"
+                                    class="fa fa-caret-down"
                                 />
                                 <i
-                                    class="fa fa-caret-up"
                                     t-if="state.sort.length and state.sort[0].field.name === field.name and state.sort[0].order === 'asc'"
+                                    class="fa fa-caret-up"
                                 />
                             </th>
                         </t>

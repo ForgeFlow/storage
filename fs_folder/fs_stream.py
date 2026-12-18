@@ -40,6 +40,10 @@ class FsStream(Stream):
             mimetype = mimetypes.guess_type(filename)
             mimetype = mimetype[0] if mimetype else None
         checksum = fs.checksum(path)
+        if checksum is not None:
+            # Some filesystems (webdav) return the server's ETag header, quoted and
+            # maybe weak: werkzeug quotes the etag itself and refuses one with quotes.
+            checksum = str(checksum).removeprefix("W/").strip('"')
         size = fs.size(path)
 
         return cls(

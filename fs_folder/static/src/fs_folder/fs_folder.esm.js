@@ -40,7 +40,7 @@ export class FsFolder extends Component {
             this.onFolderModified.bind(this)
         );
         useOnChange(
-            () => [this.props.record.resId],
+            () => [this.props.record.resId, this.props.record.data[this.props.name]],
             () => {
                 // Initialize the fields as we are changing the record
                 this.state.path = [];

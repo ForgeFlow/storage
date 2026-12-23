@@ -1,0 +1,369 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fs_folder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 07:55+0000\n"
+"PO-Revision-Date: 2026-12-23 07:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: fs_folder
+#: model:ir.model,name:fs_folder.model_fs_folder_field_web_api
+msgid "Abstract model providing the required api for the FsFolser "
+msgstr "Modelo abstracto que proporciona la API necesaria para FsFolder "
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Actions"
+msgstr "Acciones"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Add File"
+msgstr "Añadir fichero"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Add Folder"
+msgstr "Añadir carpeta"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Add folder"
+msgstr "Añadir carpeta"
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+msgid ""
+"An error occurred while listing files: '%(exception)s'\n"
+"This might happen if the folder was moved, renamed or deleted on the external storage.\n"
+"If this is expected you might want to unlink this folder."
+msgstr ""
+"Se ha producido un error al listar los ficheros: '%(exception)s'\n"
+"Puede ocurrir si la carpeta se ha movido, renombrado o borrado en el almacenamiento externo.\n"
+"Si es lo esperado, quizá quiera desenlazar esta carpeta."
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid ""
+"Are you sure that you want to delete this folder? The folder will be deleted"
+" on your external storage."
+msgstr ""
+"¿Seguro que quiere borrar esta carpeta? La carpeta se borrará en su "
+"almacenamiento externo."
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Are you sure that you want to remove this item?"
+msgstr "¿Seguro que quiere eliminar este elemento?"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid ""
+"Are you sure that you want to unlink this folder? The folder will be "
+"preserved on your external storage."
+msgstr ""
+"¿Seguro que quiere desenlazar esta carpeta? La carpeta se conservará en su "
+"almacenamiento externo."
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.esm.js:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: fs_folder
+#: model:ir.model,name:fs_folder.model_bus_bus
+msgid "Communication Bus"
+msgstr "Bus de comunicación"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.esm.js:0
+msgid "Confirmation"
+msgstr "Confirmación"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Copy"
+msgstr "Copiar"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Create Folder"
+msgstr "Crear carpeta"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Cut"
+msgstr "Cortar"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Delete"
+msgstr "Borrar"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Delete folder"
+msgstr "Borrar carpeta"
+
+#. module: fs_folder
+#: model:ir.model.fields,field_description:fs_folder.field_bus_bus__display_name
+#: model:ir.model.fields,field_description:fs_folder.field_fs_folder_field_value_adapter__display_name
+#: model:ir.model.fields,field_description:fs_folder.field_fs_folder_field_web_api__display_name
+#: model:ir.model.fields,field_description:fs_folder.field_fs_storage__display_name
+#: model:ir.model.fields,field_description:fs_folder.field_ir_model_fields__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder_item/fs_folder_item.xml:0
+msgid "Download"
+msgstr "Descargar"
+
+#. module: fs_folder
+#: model:ir.model.fields.selection,name:fs_folder.selection__ir_model_fields__ttype__fs_folder
+msgid "External Folder"
+msgstr "Carpeta externa"
+
+#. module: fs_folder
+#: model:ir.model,name:fs_folder.model_fs_storage
+msgid "FS Storage"
+msgstr "Almacenamiento FS"
+
+#. module: fs_folder
+#: model:ir.model,name:fs_folder.model_ir_model_fields
+msgid "Field"
+msgstr "Campo"
+
+#. module: fs_folder
+#: model:ir.model.fields,field_description:fs_folder.field_ir_model_fields__ttype
+msgid "Field Type"
+msgstr "Tipo de campo"
+
+#. module: fs_folder
+#: model_terms:ir.ui.view,arch_db:fs_folder.fs_storage_form_view
+msgid "Filesystem contents"
+msgstr "Contenido del sistema de ficheros"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.xml:0
+msgid "Folder Name"
+msgstr "Nombre de la carpeta"
+
+#. module: fs_folder
+#: model:ir.model,name:fs_folder.model_fs_folder_field_value_adapter
+msgid "Folder field value adapter"
+msgstr "Adaptador del valor del campo carpeta"
+
+#. module: fs_folder
+#: model:ir.model.fields,field_description:fs_folder.field_fs_storage__fs_name_sanitization_replace_char
+msgid "Fs Name Sanitization Replace Char"
+msgstr "Carácter de sustitución al sanear nombres"
+
+#. module: fs_folder
+#: model:ir.model.fields,field_description:fs_folder.field_bus_bus__id
+#: model:ir.model.fields,field_description:fs_folder.field_fs_folder_field_value_adapter__id
+#: model:ir.model.fields,field_description:fs_folder.field_fs_folder_field_web_api__id
+#: model:ir.model.fields,field_description:fs_folder.field_fs_storage__id
+#: model:ir.model.fields,field_description:fs_folder.field_ir_model_fields__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fs_folder
+#: model:ir.model.fields,help:fs_folder.field_fs_storage__sanitize_fs_name
+msgid ""
+"If checked, the names of the filesystem items created by the fields will be "
+"sanitized. Invalid characters will be replaced by the value provided by the "
+"field 'fs_name_sanitizatio_replace_char'."
+msgstr ""
+"Si está marcado, se sanean los nombres de los elementos que crean los campos"
+" en el sistema de ficheros. Los caracteres no válidos se sustituyen por el "
+"valor del campo 'fs_name_sanitizatio_replace_char'."
+
+#. module: fs_folder
+#: model:ir.model.fields,help:fs_folder.field_fs_storage__use_as_default_for_fs_contents
+msgid ""
+"If checked, this storage will be used to store the content of the external "
+"filesystem fields by default. "
+msgstr ""
+"Si está marcado, este almacenamiento se usará por defecto para guardar el "
+"contenido de los campos de sistema de ficheros externo. "
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Modified on"
+msgstr "Modificado el"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder_item/fs_folder_item.xml:0
+msgid "More Actions"
+msgstr "Más acciones"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_storage.py:0
+msgid ""
+"No default storage found for the content of the external filesystem fields "
+"for model %(model)s and field %(field)s. Please set a default storage in the"
+" filesystem storage configuration."
+msgstr ""
+"No hay almacenamiento por defecto para el contenido de los campos de sistema"
+" de ficheros externo del modelo %(model)s y el campo %(field)s. Indique un "
+"almacenamiento por defecto en la configuración de almacenamientos."
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/simple_dialog/simple_dialog.esm.js:0
+msgid "Ok"
+msgstr "Aceptar"
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_storage.py:0
+msgid "Only one storage can be used as default for filesystem contents."
+msgstr ""
+"Solo un almacenamiento puede ser el predeterminado para el contenido de "
+"sistema de ficheros."
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Paste"
+msgstr "Pegar"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder_item/fs_folder_item.xml:0
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Refresh"
+msgstr "Actualizar"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "Rename"
+msgstr "Renombrar"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Root"
+msgstr "Raíz"
+
+#. module: fs_folder
+#: model:ir.model.fields,field_description:fs_folder.field_fs_storage__sanitize_fs_name
+msgid "Sanitize Fs Name"
+msgstr "Sanear nombres"
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_storage.py:0
+msgid ""
+"The character to use as replacement can not be one of '%(invalid_chars)s'"
+msgstr "El carácter de sustitución no puede ser uno de '%(invalid_chars)s'"
+
+#. module: fs_folder
+#: model:ir.model.fields,help:fs_folder.field_fs_storage__fs_name_sanitization_replace_char
+msgid ""
+"The character used to replace the invalid characters in the names of the "
+"filesystem items created by the fields."
+msgstr ""
+"Carácter que sustituye los caracteres no válidos en los nombres de los "
+"elementos que crean los campos en el sistema de ficheros."
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+msgid "The field is not an external filesystem field."
+msgstr "El campo no es un campo de sistema de ficheros externo."
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_storage.py:0
+msgid ""
+"The name '%(name)s' contains invalid characters %(invalid_chars)s.\n"
+"The following chars are not allowed: %(all_invalid_chars)s"
+msgstr ""
+"El nombre '%(name)s' contiene caracteres no válidos %(invalid_chars)s.\n"
+"No se permiten los siguientes caracteres: %(all_invalid_chars)s"
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+msgid "Unknown field"
+msgstr "Campo desconocido"
+
+#. module: fs_folder
+#. odoo-python
+#: code:addons/fs_folder/models/fs_folder_field_web_api.py:0
+msgid "Unknown model"
+msgstr "Modelo desconocido"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.xml:0
+msgid "Unlink folder"
+msgstr "Desenlazar carpeta"
+
+#. module: fs_folder
+#: model:ir.model.fields,field_description:fs_folder.field_fs_storage__use_as_default_for_fs_contents
+msgid "Use As Default For Fs Contents"
+msgstr "Usar por defecto para contenidos FS"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/fs_folder/fs_folder.esm.js:0
+msgid "User"
+msgstr "Usuario"
+
+#. module: fs_folder
+#. odoo-javascript
+#: code:addons/fs_folder/static/src/preview_iframe/preview_iframe.xml:0
+msgid "X"
+msgstr "X"
